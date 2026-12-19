@@ -1,10 +1,12 @@
 # @blackcube/lockbot
 
-Browser side of Blackcube Lockbot, a proof of work captcha. The package is a **service**, without any markup: it
-fetches a challenge, finds its number and gives the solution back. What is shown while it works is up to the
-application.
+Browser side of Blackcube Lockbot, a proof of work captcha: the server issues a challenge, the browser computes its way
+to the number behind it, the server verifies it. The package is a **service**, without any markup: it fetches a
+challenge, finds its number on several workers and gives the solution back. What is shown while it works is up to the
+application. No dependency.
 
-The server side is [`blackcube/lockbot`](https://packagist.org/packages/blackcube/lockbot) (Yii3).
+Documentation: [docs/](docs/index.md) for developers, [llm-doc/](llm-doc/index.md) for LLMs — both shipped in the
+package.
 
 ## Installation
 
@@ -15,8 +17,7 @@ npm install @blackcube/lockbot
 ## Usage
 
 ```typescript
-import { LockbotService } from '@blackcube/lockbot';
-import type { IChallenge, ISolution } from '@blackcube/lockbot';
+import { LockbotService, type IChallenge, type ISolution } from '@blackcube/lockbot';
 
 const lockbotService = new LockbotService();
 
@@ -26,50 +27,29 @@ lockbotService.getChallenge('/lockbot/challenge')
     })
     .then((solution: ISolution | null) => {
         if (solution !== null) {
-            hiddenField.value = lockbotService.stringifySolution(solution);
+            solutionField.value = lockbotService.stringifySolution(solution);   // <salt>:<hash>:<solution>:<algorithm>
         }
     });
 ```
 
-## Service
-
-| Method | Returns | Role |
+| Topic | | |
 |---|---|---|
-| `getChallenge(url)` | `Promise<IChallenge>` | `GET` the challenge: `{algorithm, salt, hash}` |
-| `solveChallenge(challenge, max = 1000000)` | `Promise<ISolution \| null>` | Tries every number from `0` to `max`; `null` when none fits or when the search is stopped |
-| `verifySolution(url, solution)` | `Promise<boolean>` | `POST` the solution as JSON, reads `{"captcha": bool}` |
-| `stringifySolution(solution)` | `string` | `<salt>:<hash>:<solution>:<algorithm>`, for a form field; read back on the server by `unserializeSolution()` of `blackcube/lockbot` |
-| `stop()` | `void` | Stops the search in progress: its promise answers `null` |
+| Service | `getChallenge`, `solveChallenge`, `verifySolution`, `stringifySolution`, `stop`; the contract with the server | [docs/service.md](docs/service.md) |
+| Workers | the slices, how many workers, the calling thread, the blob, the Content Security Policy, the build target | [docs/workers.md](docs/workers.md) |
 
-`max` is the `maxSecretNumber` of the server: a lower value misses the numbers above it.
+## Related packages
 
-One instance runs one search at a time: a new `solveChallenge()` stops the previous one.
+| Package | |
+|---|---|
+| [`blackcube/lockbot`](https://packagist.org/packages/blackcube/lockbot) ([GitHub](https://github.com/blackcubeio/lockbot)) | the server side, PHP and Yii |
+| [`@blackcube/nestjs-lockbot`](https://www.npmjs.com/package/@blackcube/nestjs-lockbot) ([GitHub](https://github.com/blackcubeio/nestjs-lockbot)) | the server side, NestJS |
+| [`@blackcube/aurelia-lockbot`](https://www.npmjs.com/package/@blackcube/aurelia-lockbot) ([GitHub](https://github.com/blackcubeio/aurelia-lockbot)) | the browser side for Aurelia 2: an attribute on the form |
 
-## Workers
+## Tests
 
-The numbers are cut in slices, one worker per slice; the first worker that finds stops the others.
-
-```typescript
-const lockbotService = new LockbotService({ workers: 4 });
-```
-
-| Option | Default | Role |
-|---|---|---|
-| `workers` | `navigator.hardwareConcurrency` | Workers the search is spread on; `1` runs it on the calling thread |
-
-Where `Worker` does not exist, the search runs on the calling thread.
-
-The worker is built from a blob: there is no worker file to serve beside the bundle. A Content Security Policy has to
-allow it (`worker-src blob:`), or the service has to be created with `workers: 1`.
-
-## Contract
-
-```
-hash = HMAC(algorithm, key: salt, message: the secret number in decimal)
-```
-
-`algorithm` is named as the server names it: `sha1`, `sha256`, `sha384`, `sha512`. Any other name is refused.
+`npm run build`, then `npm test`: challenges issued by the PHP server and the number it accepted, no mock. See
+[docs/installation.md](docs/installation.md).
 
 ## License
 
-BSD-3-Clause. See [LICENSE.md](LICENSE.md).
+BSD-3-Clause, see [LICENSE.md](LICENSE.md).
