@@ -9,7 +9,8 @@ This package is the browser side, as a service: no markup, no component.
 ## What this package gives you
 
 ```
-  server (blackcube/lockbot, @blackcube/nestjs-lockbot)      browser, with this package
+  the application: Yii3 with blackcube/lockbot,           browser, with this package
+  or NestJS with @blackcube/nestjs-lockbot
   GET  challenge  → {algorithm, salt, hash}             ←    lockbotService.getChallenge(url)
                                                              lockbotService.solveChallenge(challenge)
                                                                → {algorithm, salt, hash, solution}
@@ -21,7 +22,7 @@ This package is the browser side, as a service: no markup, no component.
 
 | File | Topic |
 |---|---|
-| [installation.md](installation.md) | Install, import, what the browser needs, the server side, the tests |
+| [installation.md](installation.md) | Install, import, what the browser needs, the routes of the application, the tests |
 | [service.md](service.md) | Fetching a challenge, solving it, the solution for a form, verifying it, stopping a search, the contract |
 | [workers.md](workers.md) | The slices, how many workers, the calling thread, the blob, the Content Security Policy, the build target |
 
