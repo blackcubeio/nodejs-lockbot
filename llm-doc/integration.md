@@ -3,7 +3,7 @@
 ## Split
 
 - Package: one service that fetches, solves, writes and verifies. No markup, no configuration file, no module-level state.
-- Caller: the routes of the server, the form, its hidden field, its button, what is shown while the search runs, and when `stop()` is called.
+- Caller: the routes of the application, the form, its hidden field, its button, what is shown while the search runs, and when `stop()` is called.
 
 ## Installation and import
 
@@ -27,9 +27,11 @@ import { Algorithm, LockbotService, type IChallenge, type ILockbotOptions, type 
 | `fetch` | `getChallenge`, `verifySolution` | those two reject |
 | `Worker`, `Blob`, `URL.createObjectURL` | the workers | the search runs on the calling thread |
 
-## Server routes
+## Routes of the application
 
-| | PHP `blackcube/lockbot` | NestJS `@blackcube/nestjs-lockbot` |
+The application adds the routes with the package of its framework; neither package is a server.
+
+| | Yii3 application, handlers of `blackcube/lockbot` | NestJS application, module `@blackcube/nestjs-lockbot` |
 |---|---|---|
 | `GET` challenge | `Route::get(...)->action(LockbotChallengeHandler::class)` | the application's controller: `return this.captcha.generateChallenge();` |
 | `POST` solution | `Route::post(...)->action(LockbotSolutionHandler::class)`; a JSON body needs the request body parser of the application | the application's controller, `captcha.verifySolution(...)` |
@@ -50,4 +52,4 @@ import { Algorithm, LockbotService, type IChallenge, type ILockbotOptions, type 
 - Reference: `referenceSolutions` (`test/lockbot-service.test.mjs:10-29`), 3 challenges issued by `blackcube/lockbot` 1.1.0 (`Captcha(0, 50, algorithm)->generateChallenge()`), `sha1` → 25, `sha256` → 19, `sha512` → 3, the numbers its `verifySolution()` accepted. The same challenges as `tests/Support/ReferenceSolutions.php` of the PHP package and the spec of `@blackcube/nestjs-lockbot`.
 - Rules checked: a number above `max` is not found, a hash that fits no number answers `null`, a WebCrypto name is refused, a new search abandons the previous one (`null`), the form line.
 
-A reference challenge is a measurement, not an expectation written by hand: never edit one to make a test pass. A red test means the client differs from the server.
+A reference challenge is a measurement, not an expectation written by hand: never edit one to make a test pass. A red test means the client differs from `blackcube/lockbot`.

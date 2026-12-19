@@ -28,23 +28,24 @@ import { Algorithm, LockbotService, type IChallenge, type ILockbotOptions, type 
 | `Worker` | the search runs on the calling thread, see [workers.md](workers.md) |
 | `worker-src blob:` in the Content Security Policy, when there is one | the workers cannot start, see [workers.md](workers.md) |
 
-## The server side
+## The routes of the application
 
-The service talks to two routes of the application, any path:
+The service talks to two routes of the application, any path. The application adds them with the package of its
+framework:
 
-| Route | Yii, `blackcube/lockbot` | NestJS, `@blackcube/nestjs-lockbot` |
+| Route | Yii3, with the handlers of `blackcube/lockbot` | NestJS, with the module `@blackcube/nestjs-lockbot` |
 |---|---|---|
-| `GET` the challenge | the action `LockbotChallengeHandler` | a route of the application that answers `captcha.generateChallenge()` |
-| `POST` the solution | the action `LockbotSolutionHandler` | a route of the application that answers `{ captcha: … }` from `captcha.verifySolution()` |
+| `GET` the challenge | routed to `LockbotChallengeHandler` | a route of the application that answers `captcha.generateChallenge()` |
+| `POST` the solution | routed to `LockbotSolutionHandler` | a route of the application that answers `{ captcha: … }` from `captcha.verifySolution()` |
 
-A form that posts the solution in a field needs no `POST` route: the handler of the form reads the field back
-(`unserializeSolution()` on the server).
+A form that posts the solution in a field needs no `POST` route: the handler of the form reads the field back with
+`unserializeSolution()`, in both packages.
 
 ## Scripts
 
 ```bash
 npm run build   # dist/: ES module, source map, declarations
-npm test        # solves challenges issued by the PHP server, no mock — run the build first
+npm test        # solves challenges issued by blackcube/lockbot, no mock — run the build first
 ```
 
 ## Tests
@@ -59,4 +60,4 @@ environment variable; Node.js has no `Worker`, so the search runs on the calling
 The other tests check the rules: a number above `max` is not found, a hash that fits no number answers `null`, an
 algorithm the server does not name is refused, a new search abandons the previous one, the line written for a form.
 A reference challenge is a measurement: it is never edited to make a test pass. A red test means the service differs
-from the server.
+from `blackcube/lockbot`.

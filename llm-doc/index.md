@@ -1,6 +1,6 @@
 # @blackcube/lockbot — LLM index
 
-**Role:** browser side of Blackcube Lockbot, a proof of work captcha. A service without markup: it fetches a challenge `{algorithm, salt, hash}`, finds the number whose HMAC is `hash` by trying `0..max` on several workers, writes the solution for a form field, and can ask the server for a verdict. Server side: `blackcube/lockbot` (PHP, Yii) or `@blackcube/nestjs-lockbot` (NestJS).
+**Role:** browser side of Blackcube Lockbot, a proof of work captcha. A service without markup: it fetches a challenge `{algorithm, salt, hash}`, finds the number whose HMAC is `hash` by trying `0..max` on several workers, writes the solution for a form field, and can ask the server for a verdict. The routes it calls are added to the application by a package: the handlers of `blackcube/lockbot` in a Yii3 application, the module `@blackcube/nestjs-lockbot` in a NestJS application. None of them is a server.
 
 ## Package card
 
@@ -13,7 +13,7 @@
 | Defaults | `max` 1000000, workers 1 when nothing else is known (`src/enums/lockbot.ts:24-27`); workers = `navigator.hardwareConcurrency` when it exists (`src/services/lockbot-service.ts:21`) |
 | Requires | nothing at runtime (`package.json` has no `dependencies`): `fetch`, `crypto.subtle` (secure context), `TextEncoder`; `Worker`, `Blob`, `URL.createObjectURL` for the workers |
 | Format | ES module only, `dist/index.es.js`, declarations `dist/types/index.d.ts` (`package.json:16-23`); not minified (`vite.config.mts:15`) |
-| Server counterparts | `blackcube/lockbot` (Packagist, GitHub `blackcubeio/lockbot`), `@blackcube/nestjs-lockbot` (npm, GitHub `blackcubeio/nestjs-lockbot`) |
+| Application side | `blackcube/lockbot` (Packagist, GitHub `blackcubeio/lockbot`): handlers for a Yii3 application; `@blackcube/nestjs-lockbot` (npm, GitHub `blackcubeio/nestjs-lockbot`): a module for a NestJS application |
 | Built on it | `@blackcube/aurelia-lockbot`: the attribute `lockbot-security` for an Aurelia 2 form |
 | License | BSD-3-Clause |
 
@@ -33,5 +33,5 @@
 |---|---|---|
 | `service.md` | The five methods, what they send and answer, the errors, the form line, the verdict, stopping, the contract. | before calling the service or wiring it to a form |
 | `workers.md` | The slices, the worker count, the calling thread, the blob, the Content Security Policy, the build target of the application. | before choosing a worker count or when the workers fail |
-| `integration.md` | Installation, format, what the browser needs, the server routes, build, tests and their references. | before plugging the package in or running its tests |
+| `integration.md` | Installation, format, what the browser needs, the routes of the application, build, tests and their references. | before plugging the package in or running its tests |
 | `extension.md` | What is internal, what does not extend, how a change is made. | before changing the service |

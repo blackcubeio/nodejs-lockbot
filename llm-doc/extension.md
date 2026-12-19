@@ -1,6 +1,6 @@
 # lockbot — Extension
 
-The package does not extend by configuration: one option (`workers`) and five methods. A new behaviour is a change of the service; a change of the contract (the HMAC, the form line, the JSON of the routes) is made on the servers too — `blackcube/lockbot` and `@blackcube/nestjs-lockbot` — so that the three keep agreeing.
+The package does not extend by configuration: one option (`workers`) and five methods. A new behaviour is a change of the service; a change of the contract (the HMAC, the form line, the JSON of the routes) is made in `blackcube/lockbot` (Yii3 handlers) and `@blackcube/nestjs-lockbot` (NestJS module) too, so that the three keep agreeing.
 
 ## Changing the service
 
@@ -33,4 +33,4 @@ Not exported from `src/index.ts`, hence not reachable (`package.json` exports th
 | order of the search | from `0` upwards, slice by slice; the server picks the number at random in its range |
 | the worker | built from a blob; there is no option for a worker file |
 | the request | `fetch` with fixed headers; no option for credentials, extra headers or a timeout — a caller that needs them fetches the challenge itself and passes it to `solveChallenge` |
-| the form line | `<salt>:<hash>:<solution>:<algorithm>`, read by `unserializeSolution()` on both servers |
+| the form line | `<salt>:<hash>:<solution>:<algorithm>`, read by `unserializeSolution()` of both packages |
