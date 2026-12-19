@@ -49,7 +49,7 @@ The application adds the routes with the package of its framework; neither packa
 ## Tests
 
 - File: `test/lockbot-service.test.mjs` (6 tests on 2026-12-19), Node's test runner. No server, no network, no environment variable, no mock. Node has no `Worker`: the search runs on the calling thread.
-- Reference: `referenceSolutions` (`test/lockbot-service.test.mjs:10-29`), 3 challenges issued by `blackcube/lockbot` 1.1.0 (`Captcha(0, 50, algorithm)->generateChallenge()`), `sha1` → 25, `sha256` → 19, `sha512` → 3, the numbers its `verifySolution()` accepted. The same challenges as `tests/Support/ReferenceSolutions.php` of the PHP package and the spec of `@blackcube/nestjs-lockbot`.
+- Reference: `referenceSolutions` (`test/lockbot-service.test.mjs:10-29`), 3 challenges issued by `blackcube/lockbot` (`Captcha(0, 50, algorithm)->generateChallenge()`), `sha1` → 25, `sha256` → 19, `sha512` → 3, the numbers its `verifySolution()` accepted. The same challenges as `tests/Support/ReferenceSolutions.php` of the PHP package and the spec of `@blackcube/nestjs-lockbot`.
 - Rules checked: a number above `max` is not found, a hash that fits no number answers `null`, a WebCrypto name is refused, a new search abandons the previous one (`null`), the form line.
 
 A reference challenge is a measurement, not an expectation written by hand: never edit one to make a test pass. A red test means the client differs from `blackcube/lockbot`.
