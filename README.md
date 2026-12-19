@@ -34,20 +34,20 @@ lockbotService.getChallenge('/lockbot/challenge')
 
 | Topic | | |
 |---|---|---|
-| Service | `getChallenge`, `solveChallenge`, `verifySolution`, `stringifySolution`, `stop`; the contract with the server | [docs/service.md](docs/service.md) |
+| Service | `getChallenge`, `solveChallenge`, `verifySolution`, `stringifySolution`, `stop`; the contract with the application | [docs/service.md](docs/service.md) |
 | Workers | the slices, how many workers, the calling thread, the blob, the Content Security Policy, the build target | [docs/workers.md](docs/workers.md) |
 
 ## Related packages
 
 | Package | |
 |---|---|
-| [`blackcube/lockbot`](https://packagist.org/packages/blackcube/lockbot) ([GitHub](https://github.com/blackcubeio/lockbot)) | the server side, PHP and Yii |
-| [`@blackcube/nestjs-lockbot`](https://www.npmjs.com/package/@blackcube/nestjs-lockbot) ([GitHub](https://github.com/blackcubeio/nestjs-lockbot)) | the server side, NestJS |
+| [`blackcube/lockbot`](https://packagist.org/packages/blackcube/lockbot) ([GitHub](https://github.com/blackcubeio/lockbot)) | the handlers to add to a Yii3 application |
+| [`@blackcube/nestjs-lockbot`](https://www.npmjs.com/package/@blackcube/nestjs-lockbot) ([GitHub](https://github.com/blackcubeio/nestjs-lockbot)) | the module to add to a NestJS application |
 | [`@blackcube/aurelia-lockbot`](https://www.npmjs.com/package/@blackcube/aurelia-lockbot) ([GitHub](https://github.com/blackcubeio/aurelia-lockbot)) | the browser side for Aurelia 2: an attribute on the form |
 
 ## Tests
 
-`npm run build`, then `npm test`: challenges issued by the PHP server and the number it accepted, no mock. See
+`npm run build`, then `npm test`: challenges issued by `blackcube/lockbot` and the number it accepted, no mock. See
 [docs/installation.md](docs/installation.md).
 
 ## License

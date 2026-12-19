@@ -16,4 +16,4 @@ Initial release.
 - The contract of `blackcube/lockbot` and `@blackcube/nestjs-lockbot`: HMAC keyed by the salt, the number in decimal
   as message, `sha1`, `sha256`, `sha384`, `sha512`.
 - Documentation: `docs/` for developers, `llm-doc/` for LLMs, shipped in the package.
-- Tested against challenges issued by the PHP server, no mock. No dependency.
+- Tested against challenges issued by `blackcube/lockbot`, no mock. No dependency.

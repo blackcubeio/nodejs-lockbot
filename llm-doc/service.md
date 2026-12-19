@@ -33,16 +33,16 @@
 | `ILockbotOptions` | `src/interfaces/lockbot.ts:19-22` | `{ workers?: number }` |
 | `Algorithm` | `src/enums/lockbot.ts:4-9` | `Sha1 = 'sha1'`, `Sha256 = 'sha256'`, `Sha384 = 'sha384'`, `Sha512 = 'sha512'` |
 
-## With the server
+## With the application
 
-| Client | PHP `blackcube/lockbot` | NestJS `@blackcube/nestjs-lockbot` |
+| Client | Yii3 application, handlers of `blackcube/lockbot` | NestJS application, module `@blackcube/nestjs-lockbot` |
 |---|---|---|
-| `getChallenge(url)` | action `LockbotChallengeHandler` | a route of the application answering `captcha.generateChallenge()` |
-| `verifySolution(url, solution)` | action `LockbotSolutionHandler`, `{"captcha": bool}` | a route of the application answering `{ captcha }` from `captcha.verifySolution(...)` |
+| `getChallenge(url)` | a route to `LockbotChallengeHandler` | a route of the application answering `captcha.generateChallenge()` |
+| `verifySolution(url, solution)` | a route to `LockbotSolutionHandler`, `{"captcha": bool}` | a route of the application answering `{ captcha }` from `captcha.verifySolution(...)` |
 | `stringifySolution(solution)` in a form field | `Captcha::unserializeSolution()` then `verifySolution()` | `captcha.unserializeSolution()` then `verifySolution()` |
 | `max` of `solveChallenge` | `maxSecretNumber` (default 1000000) | `maxSecretNumber` (default 1000000) |
 
-A server whose `Captcha` refuses a challenge already answered (`antiReplay()` overridden) refuses a solution that was first checked with `verifySolution` and then posted with a form: one or the other.
+An application whose `Captcha` refuses a challenge already answered (`antiReplay()` overridden) refuses a solution that was first checked with `verifySolution` and then posted with a form: one or the other.
 
 ## Do / do not
 
