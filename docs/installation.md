@@ -55,7 +55,7 @@ environment variable; Node.js has no `Worker`, so the search runs on the calling
 
 | Reference | Cases |
 |---|---|
-| `blackcube/lockbot` 1.1.0, `generateChallenge()` with numbers up to 50 | 3 challenges, `sha1`, `sha256` and `sha512`, with the number its `verifySolution()` accepted |
+| `blackcube/lockbot`, `generateChallenge()` with numbers up to 50 | 3 challenges, `sha1`, `sha256` and `sha512`, with the number its `verifySolution()` accepted |
 
 The other tests check the rules: a number above `max` is not found, a hash that fits no number answers `null`, an
 algorithm the server does not name is refused, a new search abandons the previous one, the line written for a form.
